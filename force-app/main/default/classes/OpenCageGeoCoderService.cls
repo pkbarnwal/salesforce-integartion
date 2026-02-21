@@ -1,11 +1,24 @@
 public with sharing class OpenCageGeoCoderService {
-    public static void reverseGeoCodig() {
-         /* Callout Only */
+    public static void reverseGeoCodig(String accountId) {    //arguments received
+         // step 0 get the Latitude and longitude for given account
+           Account accRecord = [SELECT Id, Location__Latitude__s, Location__Longitude__s 
+                                 FROM 
+                                     Account 
+                                 WHERE 
+                                     Id =: accountId 
+                                     AND Location__Latitude__s != null
+                                     AND Location__Longitude__s != null
+                                 LIMIT 1];
+        String queryParams = '';
+        
+        /* Callout Only */
       /*  Step 1 - Prepare the Request */
       HttpRequest httpReq = new HttpRequest();
       /* Step 1.1 - Set the Header*/
+      //Create Custom Label in Salesforce  for OpenCage Url and OpenCage Api Key 
+
       httpReq.setEndPoint(System.Label.OpenCage_API_URL+'?key='+System.Label.OpenCage_API_Key+'&q=52.5432379%2C+13.4142133&pretty=1');
-      
+
       /* Step 1.2 -Set the Method*/
       httpReq.setMethod('GET'); //GET,POST,PUT,DELETE,PATCH
       /*Setpe 1.3 -Set the Header*/
