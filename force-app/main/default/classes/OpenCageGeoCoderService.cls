@@ -9,15 +9,19 @@ public with sharing class OpenCageGeoCoderService {
                                      AND Location__Latitude__s != null
                                      AND Location__Longitude__s != null
                                  LIMIT 1];
-        String queryParams = '';
-        
+
+        String queryParams = accRecord.Location__Latitude__s+','+accRecord.Location__Longitude__s;
+        String url = System.Label.OpenCage_API_URL+'?key='+System.Label.OpenCage_API_Key+
+                                '&q='+queryParams+'&pretty=1';
+
         /* Callout Only */
       /*  Step 1 - Prepare the Request */
       HttpRequest httpReq = new HttpRequest();
       /* Step 1.1 - Set the Header*/
       //Create Custom Label in Salesforce  for OpenCage Url and OpenCage Api Key 
 
-      httpReq.setEndPoint(System.Label.OpenCage_API_URL+'?key='+System.Label.OpenCage_API_Key+'&q=52.5432379%2C+13.4142133&pretty=1');
+      httpReq.setEndPoint(System.Label.OpenCage_API_URL+'?key='+System.Label.OpenCage_API_Key+
+                                '&q=52.5432379%2C+13.4142133&pretty=1');
 
       /* Step 1.2 -Set the Method*/
       httpReq.setMethod('GET'); //GET,POST,PUT,DELETE,PATCH
